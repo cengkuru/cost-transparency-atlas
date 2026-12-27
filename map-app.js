@@ -1,5 +1,73 @@
 import {resolveLens} from './map-selection.mjs';
 const $=id=>document.getElementById(id), q=new URLSearchParams(location.search);
+import {layers,coverage} from './layers.mjs';
+
+let active = layers.find(item=>item.id===q.get('layer'));
+const summary = v => v.reason || number(v.count)+' of '+number(v.total)+' '+v.unit;
+function rate(v) {
+  if(v.reason) return '—';
+  if(v.count<v.total && v.count/v.total>=.9995) return '>99.9%';
+  return percentage(v.count,v.total);
+}
+
+function drawLayer(host,p) {
+  host.replaceChildren();
+  if(!p) return;
+  const v=coverage(p,active.id);
+  const button=document.createElement('button');
+  button.className='insight-prong layer-card';
+  button.innerHTML='<span>'+active.name+' disclosed</span><strong>'+esc(rate(v))+'</strong><span>'+summary(v)+' ↗</span>';
+  button.onclick=()=>inspect(active.id);
+  host.append(button);
+}
+
+function updateLayer() {
+  $('layers').toggleAttribute('data-active',!!active);
+  $('layer-rule').textContent=active ? active.rule+' Dark fill shows the share disclosed. Dashed pins have no comparable figure.' : 'Choose a field to compare disclosure across publishers.';
+  $('legend').querySelector('small').textContent=active ? active.name+' · Dark fill shows disclosure. Dashed = unavailable.' : 'Drag the lens or map. Select a prong to explore its evidence.';
+  const list=$('layer-list');
+  list.replaceChildren();
+  for(const p of S.pubs) {
+    const marker=S.markers[p.id];
+    const v=active && coverage(p,active.id);
+    const share=v && !v.reason ? (100*v.count/v.total)+'%' : '0%';
+    const pin=marker?.getElement();
+    if(pin) {
+      pin.classList.toggle('layer',!!active);
+      pin.classList.toggle('unknown',!!v?.reason);
+      pin.style.setProperty('--share',share);
+      const title=alias(p)+(active?' · '+active.name+' · '+summary(v):'');
+      marker.setTooltipContent(esc(title));
+      pin.setAttribute('aria-label',title);
+    }
+    const row=document.createElement('button');
+    row.disabled=!marker;
+    if(p.id===S.selected) row.setAttribute('aria-current','true');
+    row.innerHTML='<b>'+esc(alias(p))+'</b>'+(active?'<span>'+esc(rate(v))+'</span><small>'+summary(v)+' · Published '+esc(date(p.publishedDate))+'</small>'+(v.reason?'':'<i></i>'):'<span>↗</span>');
+    row.style.setProperty('--share',share);
+    row.onclick=()=>{
+      $('layer-panel').close();
+      select(p.id);
+      if(active && S.selected===p.id) inspect(active.id);
+    };
+    list.append(row);
+  }
+}
+
+function wireLayers() {
+  const choice=$('layer-choice'), panel=$('layer-panel');
+  for(const item of layers) choice.add(new Option(item.name,item.id));
+  choice.value=active?.id||'';
+  choice.onchange=()=>{
+    active=layers.find(item=>item.id===choice.value);
+    updateLayer();
+    render();
+  };
+  $('layers').onclick=()=>{updateLayer();panel.showModal();panel.scrollTop=0};
+  $('layer-close').onclick=()=>panel.close();
+  updateLayer();
+}
+
 const aliases={costa_rica_cfia:'Costa Rica · CFIA',indonesia_cost_west_lombok:'West Lombok',indonesia_cost_ntb:'NTB · Indonesia',malawi_cost_malawi:'Malawi · CIRA',nigeria_kaduna:'Kaduna · KADPPA',uganda_gpp:'Uganda · PPDA',zambia_ncc:'Zambia · NCC',mozambique_ane:'Mozambique · Road Fund',mexico_cost_jalisco:'Jalisco · Mexico',ghana_cost_sekondi_takoradi:'Sekondi Takoradi · Ghana',ecuador_cost_ecuador:'Ecuador'};
 const definitions=[
  {id:'projects',label:'Published projects',question:'How many projects are represented?'},
@@ -26,11 +94,11 @@ function insightViews(p){const x=p.insights;if(!x?.available)return [];const n=x
  {share:stage&&n?Math.max(stage.records,x.stages.unstatedRecords)/n:null,value:!stage||x.stages.unstatedRecords>stage.records?'Not stated':label(stage.value),note:!stage||x.stages.unstatedRecords>stage.records?`${number(x.stages.unstatedRecords)} of ${number(n)} ${unit}`:`${number(stage.records)} of ${number(n)} ${unit}`,detail:'publisher-reported stage'},
  {share:method&&total?method[1]/total:null,value:method&&method[0]!=='Unstated'?label(method[0]):'Not stated',note:method?`${number(method[1])} of ${number(total)} processes`:'no procurement method',detail:method&&method[0]!=='Unstated'?'most reported procedure':''}
  ];}
-function drawInsights(p){const host=$('glyph');host.setAttribute('aria-label',p?`${alias(p)} infrastructure portrait`:'No publisher selected');if(!p?.insights?.available){host.innerHTML=p?'<p class="portrait-unavailable">Metadata only; project content excluded.</p>':'';return;}
+function drawInsights(p){const host=$('glyph');host.setAttribute('aria-label',p?`${alias(p)} infrastructure portrait`:'No publisher selected');if(active)return drawLayer(host,p);if(!p?.insights?.available){host.innerHTML=p?'<p class="portrait-unavailable">Metadata only; project content excluded.</p>':'';return;}
  const views=insightViews(p);host.innerHTML='<svg viewBox="0 0 100 100" aria-hidden="true" class="portrait-links"><path d="M50 39V12M60 45L81 35M57 59L73 81M43 59L27 81M40 45L19 35"/></svg>'+views.map((v,i)=>`<button class="insight-prong prong-${i}" data-insight="${definitions[i].id}" aria-label="${esc(definitions[i].question+' '+v.value+'. '+v.note)}"><span class="prong-title">${definitions[i].label}</span><strong>${esc(v.value)}</strong><span>${esc(v.note)}</span><small>${esc(v.detail)}</small>${v.share!=null?`<i class="prong-share" aria-hidden="true"><i style="width:${Math.max(0,Math.min(100,v.share*100))}%"></i></i>`:''}</button>`).join('');host.querySelectorAll('[data-insight]').forEach(el=>el.onclick=()=>inspect(el.dataset.insight));}
 function evidenceLink(){const params=new URLSearchParams({snapshot:S.data.snapshotId,publisher:S.selected});for(const key of ['sector','status'])if(q.get(key))params.set(key,q.get(key));return `evidence.html?${params}#explore`}
 function sourceLinks(){return `<p class="source-boundary"><a href="${evidenceLink()}">Explore the published projects ↗</a><br><a href="${safeUrl(current().downloadUrl)}">Download the publisher’s data (JSON) ↗</a><br>Figures prepared on ${date(S.data.generatedAt)}. <a href="data/generated/snapshots/${S.data.snapshotId}.json">Download the figures and source details (JSON)</a></p>`}
-function writeUrl(){if(!S.data)return;const params=new URLSearchParams({snapshot:S.data.snapshotId,publisher:S.selected||'',story:S.story});if(S.field)params.set('field',S.field);for(const k of ['sector','status'])if(q.get(k))params.set(k,q.get(k));const c=S.map?.getCenter(),z=S.map?.getZoom();if(c&&Number.isFinite(c.lat)&&Number.isFinite(c.lng)){params.set('lat',Math.max(-80,Math.min(80,c.lat)).toFixed(4));params.set('lng',(((c.lng+180)%360+360)%360-180).toFixed(4));params.set('zoom',z)}const h=$('move').getBoundingClientRect();params.set('lensX',((h.left+h.width/2)/innerWidth).toFixed(5));params.set('lensY',((h.top+h.height/2)/innerHeight).toFixed(5));const focus=S.map.containerPointToLatLng(lensPoint());params.set('focusLat',focus.lat.toFixed(5));params.set('focusLng',focus.lng.toFixed(5));history.replaceState(null,'',`${location.pathname}?${params}`)}
+function writeUrl(){if(!S.data)return;const params=new URLSearchParams({snapshot:S.data.snapshotId,publisher:S.selected||'',story:S.story});if(active)params.set('layer',active.id);if(S.field)params.set('field',S.field);for(const k of ['sector','status'])if(q.get(k))params.set(k,q.get(k));const c=S.map?.getCenter(),z=S.map?.getZoom();if(c&&Number.isFinite(c.lat)&&Number.isFinite(c.lng)){params.set('lat',Math.max(-80,Math.min(80,c.lat)).toFixed(4));params.set('lng',(((c.lng+180)%360+360)%360-180).toFixed(4));params.set('zoom',z)}const h=$('move').getBoundingClientRect();params.set('lensX',((h.left+h.width/2)/innerWidth).toFixed(5));params.set('lensY',((h.top+h.height/2)/innerHeight).toFixed(5));const focus=S.map.containerPointToLatLng(lensPoint());params.set('focusLat',focus.lat.toFixed(5));params.set('focusLng',focus.lng.toFixed(5));history.replaceState(null,'',`${location.pathname}?${params}`)}
 function render(write=true){const p=current();
  for(const id of ['methods','dates','records'])$(id).disabled=!p;
  if(!p){$('publisher-name').textContent='No publisher in the lens';$('publisher-name').title='';$('scope').textContent='Move the lens or map towards a publisher dot. Anchors do not locate projects.';$('record-count').textContent='';$('hub-unit').textContent='No profile here';$('primary-label').textContent='Move the lens to a publisher';$('publisher-select').value='';drawInsights(null);Object.values(S.markers).forEach(m=>m.getElement()?.classList.remove('selected'));document.title='Explore the map · Infrastructure in view';if($('inspector').open)$('inspector').close();if(write)writeUrl();return;}
@@ -70,6 +138,6 @@ async function boot(){try{const snap=q.get('snapshot');if(snap&&!/^[A-Za-z0-9_-]
  if(q.has('lat')&&q.has('lng')&&Number.isFinite(+q.get('lat'))&&Number.isFinite(+q.get('lng'))&&Math.abs(+q.get('lat'))<=80&&Math.abs(+q.get('lng'))<=180){const zoom=+q.get('zoom');S.map.setView([+q.get('lat'),+q.get('lng')],Number.isFinite(zoom)&&zoom>=.5&&zoom<=7?zoom:2,{animate:false})}
  $('publisher-select').innerHTML='<option value="" disabled>Move to a publisher</option>'+S.pubs.map(p=>`<option value="${esc(p.id)}">${esc(alias(p))}</option>`).join('');$('publisher-select').onchange=e=>select(e.target.value);for(const [id,step]of [['previous',-1],['next',1]])$(id).onclick=()=>select(S.pubs[(S.pubs.findIndex(p=>p.id===S.selected)+step+S.pubs.length)%S.pubs.length].id);
  lensMap=L.map('lens-map',{zoomControl:false,attributionControl:false,dragging:false,touchZoom:false,scrollWheelZoom:false,doubleClickZoom:false,boxZoom:false,keyboard:false,zoomAnimation:false,fadeAnimation:false,minZoom:.5,maxZoom:9,zoomSnap:.25}).setView(S.map.getCenter(),S.map.getZoom()+1);if(geo)L.geoJSON(geo,{interactive:false,style:{color:'#7d9690',weight:1,fillColor:'#cbd9ca',fillOpacity:1}}).addTo(lensMap);Object.values(S.markers).forEach(m=>L.circleMarker(m.getLatLng(),{radius:4,color:'#fff',weight:1.5,fillColor:'#D60000',fillOpacity:1,interactive:false}).addTo(lensMap));S.map.on('move zoom',()=>queueLens());S.map.on('moveend zoomend',()=>queueLens(true));
- $('methods').onclick=()=>openInspector('methods');$('dates').onclick=()=>openInspector('investment');$('records').onclick=()=>openInspector('records');$('close').onclick=()=>$('inspector').close();$('inspector').addEventListener('close',()=>{S.story='availability';S.field=null;writeUrl()});$('world').onclick=world;wireDrag();$('share').onclick=async()=>{writeUrl();try{await navigator.clipboard.writeText(location.href);$('status').textContent='Link copied with the saved snapshot and current selection.'}catch{$('status').textContent='Copy this view from the address bar.'}};render(false);if(q.has('lensX')&&q.has('lensY')){if(q.has('focusLat')&&q.has('focusLng')&&Number.isFinite(+q.get('focusLat'))&&Number.isFinite(+q.get('focusLng'))&&Math.abs(+q.get('focusLat'))<=90)panFocus([+q.get('focusLat'),+q.get('focusLng')]);refreshLens(true)}else select(S.selected);const story=q.get('story');if(story==='field'&&definitions.some(d=>d.id===q.get('field')))inspect(q.get('field'));else if(['methods','investment','freshness','records'].includes(story))openInspector(story);
+ $('methods').onclick=()=>openInspector('methods');$('dates').onclick=()=>openInspector('investment');$('records').onclick=()=>openInspector('records');$('close').onclick=()=>$('inspector').close();$('inspector').addEventListener('close',()=>{S.story='availability';S.field=null;writeUrl()});$('world').onclick=world;wireDrag();wireLayers();$('share').onclick=async()=>{writeUrl();try{await navigator.clipboard.writeText(location.href);$('status').textContent='Link copied with the saved snapshot and current selection.'}catch{$('status').textContent='Copy this view from the address bar.'}};render(false);if(q.has('lensX')&&q.has('lensY')){if(q.has('focusLat')&&q.has('focusLng')&&Number.isFinite(+q.get('focusLat'))&&Number.isFinite(+q.get('focusLng'))&&Math.abs(+q.get('focusLat'))<=90)panFocus([+q.get('focusLat'),+q.get('focusLng')]);refreshLens(true)}else select(S.selected);const story=q.get('story');if(story==='field'&&definitions.some(d=>d.id===q.get('field')))inspect(q.get('field'));else if(['methods','investment','freshness','records'].includes(story))openInspector(story);
  }catch(e){$('publisher-name').textContent='Evidence unavailable';$('scope').textContent=e.message;$('status').innerHTML='<a href="evidence.html">Open the evidence and source links</a>';}}
 window.addEventListener('popstate',()=>location.reload());boot();
