@@ -1,0 +1,506 @@
+{
+  "candidates": [
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_8",
+      "title": "LILONGWE WATER AND SANITATION PROJECT (LWSP)",
+      "period": {
+        "startDate": "2018-03-26T00:00:00Z",
+        "endDate": "2024-12-30T00:00:00Z",
+        "durationInDays": 2471
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_22",
+      "title": "UPGRADING OF THE NTCHEU-TSANGANO-NENO ROAD LOT 1 (FIRST 21 KILOMETERS)",
+      "period": {
+        "startDate": "2018-04-03T00:00:00Z",
+        "endDate": "2019-04-03T00:00:00Z",
+        "durationInDays": 365
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_37",
+      "title": "CONSTRUCTION OF LIVIRIVI EPA OFFICE BLOCK",
+      "period": {
+        "startDate": "2023-01-05T00:00:00Z",
+        "endDate": "2023-11-15T00:00:00Z",
+        "maxExtentDate": "2024-01-14T00:00:00Z",
+        "durationInDays": 374
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_50",
+      "title": "UPGRADING OF  CITY ROADS TO BITUMEN STANDARD- AREA 25C",
+      "period": {
+        "startDate": "2021-07-15T00:00:00Z",
+        "endDate": "2022-08-17T00:00:00Z",
+        "maxExtentDate": "2021-10-31T00:00:00Z",
+        "durationInDays": 108
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_56",
+      "title": "Construction of classroom block at Phirilanjuzi Primary school",
+      "period": {
+        "startDate": "2021-11-14T00:00:00Z",
+        "endDate": "2022-02-12T00:00:00Z",
+        "maxExtentDate": "2022-03-31T00:00:00Z",
+        "durationInDays": 137
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_71",
+      "title": "Malawi Emergency Power Restoration Project",
+      "period": {
+        "startDate": "2022-10-14T00:00:00Z",
+        "endDate": "2024-10-15T00:00:00Z",
+        "maxExtentDate": "2025-03-14T00:00:00Z",
+        "durationInDays": 882
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_85",
+      "title": "REHABILITATION AND MAINTENANCE OF  WATER SUPPLY  SYSTEM AT COBBE BARRACKS IN ZOMBA",
+      "period": {
+        "startDate": "2022-04-11T00:00:00Z",
+        "endDate": "2023-04-11T00:00:00Z",
+        "durationInDays": 365
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_97",
+      "title": "Namiwawa Road Dualisation",
+      "period": {
+        "startDate": "2022-02-18T00:00:00Z",
+        "endDate": "2022-08-18T00:00:00Z",
+        "maxExtentDate": "2022-10-18T00:00:00Z",
+        "durationInDays": 242
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_123",
+      "title": "UPGRADING OF DUNDUZU-NKHORONGO TO CHOMA TURN-OFF ROAD",
+      "period": {
+        "startDate": "2022-07-15T00:00:00Z",
+        "endDate": "2024-07-15T00:00:00Z",
+        "maxExtentDate": "2025-07-15T00:00:00Z",
+        "durationInDays": 1096
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_136",
+      "title": "Construction of a Classroom block at Mwenda primary school",
+      "period": {
+        "startDate": "2022-01-20T00:00:00Z",
+        "endDate": "2022-04-20T00:00:00Z",
+        "maxExtentDate": "2022-04-20T00:00:00Z",
+        "durationInDays": 90
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_137",
+      "title": "Shire Valley Transformation Programme-1 (Construction of the Intake and First 6km of the Main Canal)",
+      "period": {
+        "startDate": "2020-04-13T00:00:00Z",
+        "endDate": "2024-09-30T00:00:00Z",
+        "durationInDays": 1631
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_138",
+      "title": "Construction of a concrete deck foot bridge at Mbabvi foot bridge",
+      "period": {
+        "startDate": "2021-11-14T00:00:00Z",
+        "endDate": "2022-02-12T00:00:00Z",
+        "maxExtentDate": "2022-03-31T00:00:00Z",
+        "durationInDays": 137
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_139",
+      "title": "Construction of a staff house at Matapila Health Centre",
+      "period": {
+        "startDate": "2022-01-12T00:00:00Z",
+        "endDate": "2022-04-12T00:00:00Z",
+        "maxExtentDate": "2022-04-12T00:00:00Z",
+        "durationInDays": 90
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_142",
+      "title": "Construction of a Chief's Conference hall and 2 VIP toilets at Msinja Headquarters",
+      "period": {
+        "startDate": "2021-11-14T00:00:00Z",
+        "endDate": "2022-02-12T00:00:00Z",
+        "maxExtentDate": "2022-02-12T00:00:00Z",
+        "durationInDays": 90
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_144",
+      "title": "Construction of A vendor's Market shed at Namitete Market",
+      "period": {
+        "startDate": "2021-11-14T00:00:00Z",
+        "endDate": "2022-02-12T00:00:00Z",
+        "maxExtentDate": "2022-03-31T00:00:00Z",
+        "durationInDays": 137
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_146",
+      "title": "Construction of an OPD block at Chitsime Health Centre",
+      "period": {
+        "startDate": "2022-02-16T00:00:00Z",
+        "endDate": "2022-05-17T00:00:00Z",
+        "maxExtentDate": "2022-05-17T00:00:00Z",
+        "durationInDays": 90
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_147",
+      "title": "Construction of a box culvert at Kasanda River",
+      "period": {
+        "startDate": "2021-11-14T00:00:00Z",
+        "endDate": "2022-02-12T00:00:00Z",
+        "maxExtentDate": "2022-03-08T00:00:00Z",
+        "durationInDays": 114
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_148",
+      "title": "Construction of a fence and 2 VIP toilets at Kabudula  Community Hospital",
+      "period": {
+        "startDate": "2021-11-14T00:00:00Z",
+        "endDate": "2022-02-12T00:00:00Z",
+        "durationInDays": 90
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_149",
+      "title": "Construction of an office block for a  Police unit at Mkoma school in T/A Chimutu",
+      "period": {
+        "startDate": "2021-11-14T00:00:00Z",
+        "endDate": "2022-02-12T00:00:00Z",
+        "durationInDays": 90
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_156",
+      "title": "Construction of a traditional court at Mpenu Headquarters T/A Mazengera",
+      "period": {
+        "startDate": "2021-11-15T00:00:00Z",
+        "endDate": "2022-02-13T00:00:00Z",
+        "maxExtentDate": "2022-04-29T00:00:00Z",
+        "durationInDays": 165
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_157",
+      "title": "SONDA-DUNDUZU ROAD",
+      "period": {
+        "startDate": "2022-06-01T00:00:00Z",
+        "endDate": "2025-06-01T00:00:00Z",
+        "maxExtentDate": "2025-07-01T00:00:00Z",
+        "durationInDays": 1126
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_169",
+      "title": "Upgrading of Sadzi Sadzi THA Road to Last Night",
+      "period": {
+        "startDate": "2021-12-18T00:00:00Z",
+        "endDate": "2022-05-17T00:00:00Z",
+        "maxExtentDate": "2022-07-17T00:00:00Z",
+        "durationInDays": 211
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_179",
+      "title": "Construction of a Classroom block at Kakolo Primary school",
+      "period": {
+        "startDate": "2021-12-29T00:00:00Z",
+        "endDate": "2022-03-29T00:00:00Z",
+        "durationInDays": 90
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_364",
+      "title": "LILONGWE WATER BOARD INTERNALLY FUNDED PROJECTS",
+      "period": {
+        "startDate": "2020-07-01T00:00:00Z",
+        "endDate": "2025-07-31T00:00:00Z",
+        "durationInDays": 1856
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_365",
+      "title": "LILONGWE WATER BOARD ESTATE DEVELOPER FINANCED PROJECTS",
+      "period": {
+        "startDate": "2020-07-01T00:00:00Z",
+        "endDate": "2025-07-31T00:00:00Z",
+        "durationInDays": 1856
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_471",
+      "title": "ROAD RESHAPING FROM MIKAYA'S RESIDENCE TO JEHOVAH'S WITNESS CHURCH",
+      "period": {
+        "startDate": "2022-07-06T00:00:00Z",
+        "endDate": "2024-03-31T00:00:00Z",
+        "maxExtentDate": "2024-03-31T00:00:00Z",
+        "durationInDays": 634
+      }
+    },
+    {
+      "publisher": "malawi_cost_malawi",
+      "id": "oc4ids-iuq5r5_601",
+      "title": "Construction of Commercial Shops along Namiwawa Road",
+      "period": {
+        "startDate": "2023-05-28T00:00:00Z",
+        "endDate": "2023-09-24T00:00:00Z",
+        "maxExtentDate": "2023-09-24T00:00:00Z",
+        "durationInDays": 119
+      }
+    }
+  ],
+  "date": "2026-12-30",
+  "snapshot": "atlas-56e8378e871df657e298",
+  "results": [
+    {
+      "id": "costa_rica_cfia",
+      "publisher": "CFIA - Colegio Federado de Ingenieros y de Arquitectos de Costa Rica",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/costa_rica_cfia/costa_rica_cfia.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "total": 18,
+      "matched": 18,
+      "swapped": 0,
+      "located": 18,
+      "point": 16,
+      "shape": 0,
+      "flag": 2,
+      "period": 0,
+      "candidate": 0,
+      "hash": "f9fd2fc1216032fe5527ad2876448887deab9aebc829a5f0f581b8e32723c45d",
+      "samePackage": true,
+      "reversed": 0
+    },
+    {
+      "id": "ghana_cost_sekondi_takoradi",
+      "publisher": "Sekondi Takoradi Metropolitan Assembly (STMA) - Ghana",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/ghana_cost_sekondi_takoradi/ghana_cost_sekondi_takoradi.json",
+      "licence": "http://opendatacommons.org/licenses/pddl/1.0/",
+      "total": 87,
+      "matched": 0,
+      "swapped": 0,
+      "located": 0,
+      "point": 0,
+      "shape": 0,
+      "flag": 0,
+      "period": 0,
+      "candidate": 0,
+      "hash": "880124a2a9a9d11963353bd1289a9591ba21cfb187c53bc8f105beb0a1a92e36",
+      "samePackage": false,
+      "reversed": 0
+    },
+    {
+      "id": "mozambique_ane",
+      "publisher": "Fundo de Estradas - Mozambique",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/mozambique_ane/mozambique_ane.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "total": 100,
+      "matched": 89,
+      "swapped": 0,
+      "located": 86,
+      "point": 0,
+      "shape": 0,
+      "flag": 0,
+      "period": 83,
+      "candidate": 0,
+      "hash": "74d0df90bada6f7d0b9b77739e17e3c4bdb7e4c490587c4a27433806962b2668",
+      "samePackage": false,
+      "reversed": 0
+    },
+    {
+      "id": "zambia_ncc",
+      "publisher": "National Council for Construction - Zambia",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/zambia_ncc/zambia_ncc.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "total": 107,
+      "matched": 107,
+      "swapped": 0,
+      "located": 107,
+      "point": 25,
+      "shape": 0,
+      "flag": 0,
+      "period": 1,
+      "candidate": 0,
+      "hash": "7e25a54ba49e4a8d95ee65e4c3dfe06c1da0811057f1d63cd7a8c69676341bb4",
+      "samePackage": true,
+      "reversed": 0
+    },
+    {
+      "id": "nigeria_kaduna",
+      "publisher": "KADPPA (Kaduna State Public Procurement Authority)",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/nigeria_kaduna/nigeria_kaduna.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "total": 200,
+      "matched": 200,
+      "swapped": 0,
+      "located": 200,
+      "point": 128,
+      "shape": 0,
+      "flag": 72,
+      "period": 181,
+      "candidate": 0,
+      "hash": "2278879b7408c8718b3459af8daefc099831d67a6943b8287be6ba57b529209b",
+      "samePackage": false,
+      "reversed": 0
+    },
+    {
+      "id": "uganda_gpp",
+      "publisher": "Public Procurement and Disposal of Public Assets Authority (PPDA) - Uganda",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/uganda_gpp/uganda_gpp.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "total": 393,
+      "matched": 393,
+      "swapped": 0,
+      "located": 54,
+      "point": 53,
+      "shape": 0,
+      "flag": 1,
+      "period": 85,
+      "candidate": 0,
+      "hash": "4dd791f78e6d96dc5ce200d1b5a579564c034b501ff0674f5ea664d0f9db9c36",
+      "samePackage": false,
+      "reversed": 0
+    },
+    {
+      "id": "malawi_cost_malawi",
+      "publisher": "Construction Industry Regulatory Authority (CIRA) - Malawi",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/malawi_cost_malawi/malawi_cost_malawi.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "total": 694,
+      "matched": 694,
+      "swapped": 0,
+      "located": 406,
+      "point": 61,
+      "shape": 27,
+      "flag": 0,
+      "period": 692,
+      "candidate": 27,
+      "hash": "a9fdd35f4ba406033d8a01a9dc7a049364c6837ecfcfdc464b0309a5e921b560",
+      "samePackage": true,
+      "reversed": 0
+    },
+    {
+      "id": "mexico_cost_jalisco",
+      "publisher": "Gobierno del Estado de Jalisco",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/mexico_cost_jalisco/mexico_cost_jalisco.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "total": 800,
+      "matched": 799,
+      "swapped": 795,
+      "located": 799,
+      "point": 0,
+      "shape": 0,
+      "flag": 795,
+      "period": 0,
+      "candidate": 0,
+      "hash": "97ab519c9ca9157c51a858747534a6b9452993174d373f54ca0f2b50b20ba40e",
+      "samePackage": false,
+      "reversed": 794
+    },
+    {
+      "id": "indonesia_cost_ntb",
+      "publisher": "Nusa Tenggara Barat (NTB) - Indonesia",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/indonesia_cost_ntb/indonesia_cost_ntb.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/",
+      "total": 2524,
+      "matched": 2524,
+      "swapped": 2449,
+      "located": 2450,
+      "point": 0,
+      "shape": 0,
+      "flag": 2450,
+      "period": 2212,
+      "candidate": 0,
+      "hash": "a556637ba4b71b6c37288def59a782022eaf3af0ac179c3ecce1d32c12aa522e",
+      "samePackage": true,
+      "reversed": 2369
+    },
+    {
+      "id": "ecuador_cost_ecuador",
+      "publisher": "CoST Ecuador",
+      "source": "https://live-oc4ids-datastore.fra1.digitaloceanspaces.com/ecuador_cost_ecuador/ecuador_cost_ecuador.json",
+      "licence": "https://creativecommons.org/licenses/by/4.0/legalcode",
+      "total": 34520,
+      "matched": 34520,
+      "swapped": 33723,
+      "located": 34520,
+      "point": 0,
+      "shape": 0,
+      "flag": 34520,
+      "period": 16547,
+      "candidate": 0,
+      "hash": "12ef65606a763c4dd34e6a79fb299238456f41c1981f13c68e899ff93cce68ba",
+      "samePackage": false,
+      "reversed": 32741
+    }
+  ],
+  "cases": [
+    {
+      "id": "oc4ids-o8h2mh-1648800068-26",
+      "title": "Emergency Reconstruction of Saka Swamp Crossing on the Kaliro - Pallisa National Road Network under Design and Build Scheme",
+      "period": {
+        "startDate": "2021-09-27T21:00:00+00:00",
+        "endDate": "2022-03-31T21:00:00+00:00",
+        "durationInDays": 185
+      },
+      "budget": {
+        "amount": 76782415168,
+        "currency": "UGX"
+      },
+      "processes": 2
+    },
+    {
+      "id": "oc4ids-o8h2mh-1653561696-35",
+      "title": "Emergency Reconstruction of Saka Swamp Crossing on the Kaliro - Pallisa National Road Network under Design and Build Scheme",
+      "period": {
+        "startDate": "2022-05-02T21:00:00+00:00",
+        "endDate": "2025-11-03T21:00:00+00:00",
+        "durationInDays": 1281
+      },
+      "budget": {
+        "amount": 76782415168,
+        "currency": "UGX"
+      },
+      "processes": 0
+    }
+  ]
+}

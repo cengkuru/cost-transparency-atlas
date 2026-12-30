@@ -1,0 +1,115 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1">
+<title>Satellite assurance | Infrastructure in view</title>
+<style>
+*{box-sizing:border-box}body{width:min(92%,1020px);margin:auto;color:#191d21;font:16px/1.45 system-ui;--red:#bb3619;--line:1px solid #d7dbdc}
+header,nav,.row{display:flex;align-items:center;justify-content:space-between;gap:9px}header{border-bottom:var(--line);padding:15px 0;font-weight:740}a{color:inherit;text-underline-offset:3px}header a{text-decoration:none}
+small{font:bold 11px/1.35 system-ui;letter-spacing:.09em;text-transform:uppercase;color:var(--red)}
+nav{justify-content:flex-start;gap:20px;margin:4px 0 15px;overflow:auto}
+button{font:620 15px system-ui;color:inherit;background:white;border:0;cursor:pointer;padding:12px 0;border-bottom:2px solid transparent;white-space:nowrap}
+button[aria-pressed=true]{color:var(--red);border-color:currentColor}button:hover,a:hover{color:var(--red)}
+h1,h2{font:normal clamp(32px,4.3vw,52px)/1.05 Georgia,serif;letter-spacing:-.04em;margin:6px 0 17px;max-width:870px}h2{font-size:30px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:5%;align-items:start}
+figure{margin:0}.photo{position:relative;aspect-ratio:1;background:#eef0ef;overflow:hidden;box-shadow:0 0 0 1px #ddd}
+img{width:100%;height:100%;position:absolute;inset:0}
+#first{clip-path:inset(0 50% 0 0)}#cut{position:absolute;left:50%;height:100%;border-left:2px solid white;box-shadow:0 0 3px #222}
+#cut:after{content:'↔';position:absolute;top:50%;transform:translate(-52%,-50%);background:white;border-radius:50%;width:38px;line-height:38px;text-align:center;font-size:23px;box-shadow:0 1px 5px #2225}
+input{position:absolute;inset:0;margin:0;width:100%;height:100%;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.photo:focus-within{outline:3px solid var(--red)}
+.stamp{position:absolute;top:10px;color:white;background:#101417de;padding:5px 9px;font-size:12px;font-weight:bold}
+#left{left:10px}#right{right:10px}
+#mode{border:1px solid #bbb;padding:8px 12px;border-radius:22px;font-size:13px}
+.caption,summary,footer,.source{color:#505963;font-size:14px;overflow-wrap:anywhere}p{margin:7px 0 16px}
+#steps{display:flex;gap:16px}aside{border-top:2px solid #172026;padding:14px 0}
+details,footer,.case{border-top:var(--line);padding:14px 0}summary{font-weight:bold;cursor:pointer}
+.track{background:#eceeef;height:9px;margin:6px 0 18px}.bar{background:#20282f;height:100%}
+textarea,select{display:block;width:100%;font:inherit;padding:9px;border:1px solid #a5aaae;background:white;color:inherit;margin:8px 0 13px}label{font-weight:600;font-size:14px}
+#save{background:#171d21;color:white;padding:12px 18px}footer{margin:28px 0}#fail{position:absolute;background:white;top:40%;padding:18px}
+[hidden]{display:none!important}
+@media(max-width:720px){.grid{display:block}header{font-size:14px}nav{gap:14px}button{font-size:14px}small{font-size:10px}.caption{font-size:13px}body{font-size:15px}#mode{padding:8px}}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:9px 2px;text-align:right;border-bottom:var(--line)}td:first-child,th:first-child{text-align:left}</style>
+<header><a href="explorer.html" id="back">← Infrastructure in view</a><small>Assurance pilot</small></header>
+<nav aria-label="Uganda cases and location audit"><button>Isimba</button><button>Karuma</button><button>Saka</button><button>Location audit</button></nav>
+<main id="story">
+<small id="tag"></small><h1 id="headline"></h1>
+<div class="grid">
+<figure><div class="photo">
+<img id="last" alt=""><img id="first" alt=""><div id="cut"></div>
+<span class="stamp" id="left"></span><span class="stamp" id="right"></span>
+<input type="range" id="slider" value="50" min="0" max="100" aria-label="Earlier image visible percentage">
+<div hidden id="fail">Image unavailable. Comparison withheld.</div>
+</div>
+<div class="row"><div id="steps"></div><button id="mode">Water map</button></div>
+<p class="caption" id="caption"></p>
+</figure>
+<aside><div id="evidence"></div>
+<details><summary>Sources and observation dates</summary><div id="sources" class="source"></div></details>
+<label for="choice">Reviewer decision</label><select id="choice"><option>Awaiting review</option><option>Request records</option><option>Inspect the site</option><option>No further action</option></select>
+<label for="note">Evidence, owner and follow-up date</label><textarea id="note" rows="2"></textarea>
+<button id="save">Download review</button><p class="caption">Local JSON file. Nothing is sent or saved automatically.</p></aside></div></main>
+<section id="audit" hidden></section>
+<footer><a href="https://www.naturalearthdata.com/">Natural Earth</a> · <a href="https://standard.open-contracting.org/infrastructure/latest/en/reference/schema/">OC4IDS</a><br>CoST Atlas research preview · 30 December 2026<br>NASA EOSDIS GIBS · HLS Sentinel-2 · OPERA DSWx-HLS. Satellite views alone cannot verify expenditure, quality or completion.</footer>
+<script>
+const {images,audit}=/*DATA*/;
+const $=id=>document.getElementById(id),fmt=n=>n.toLocaleString('en-GB');
+const date=d=>new Date(d).toLocaleDateString('en-GB',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'});
+const tabs=['Isimba','Karuma','Saka','Audit'];
+const info={
+ Isimba:['The Nile widens upstream of Isimba Dam.','30 March 2019','The operator reports that commercial generation began. The later images show a wider stretch of water south of the dam.','Request reservoir level logs to check when filling occurred. Seasonal variation can also change the shoreline.','https://uegcl.com/isimba-hydropower-station/'],
+ Karuma:['Can this view confirm electricity generation?','12 June 2024','The operator reports that Karuma began commercial operations. Surface features around the river bend differ between dates.','Request generation logs and commissioning certificates. River colour and exposed ground cannot establish electrical output.','https://uegcl.com/karuma-hydropower-station/'],
+ Saka:['Two records carry the same UGX 76.78 billion budget.','28 April 2024','The contractor reported completing Saaka Road and Bridge. Uganda’s two Saka records have different project periods. Only one includes a location, labelled Eastern Region.','Ask the roads authority to reconcile the IDs, supply the surveyed alignment and identify the handover certificate. Keep the budgets separate.','https://www.arabcont.com/english/Release-2024-2019']
+};
+let site,day,days,water=false;
+
+const buttons=[...document.querySelectorAll('nav button')];
+buttons.forEach((b,i)=>b.onclick=()=>{location.hash=tabs[i]});
+function split(){
+ const v=$('slider').value;
+ $('cut').style.left=v+'%';$('first').style.clipPath='inset(0 '+(100-v)+'% 0 0)';
+ $('left').hidden=v<27;$('right').hidden=v>73;
+}
+$('slider').oninput=split;
+function show(){
+ const key=water?'Water':site;
+ $('fail').hidden=true;
+ for(const [id,d] of [['first',days[0]],['last',day]]){
+  $(id).onerror=()=>{$('fail').hidden=false};
+  $(id).alt=site+' '+(water?'surface water':'satellite image')+' '+date(d);
+  $(id).src=images[key+d].src;
+ }
+ $('left').textContent=date(days[0]);$('right').textContent=date(day);
+ $('steps').replaceChildren();
+ for(const d of days.slice(1)){
+  const b=document.createElement('button');b.textContent='vs '+d.slice(0,4);b.setAttribute('aria-pressed',d===day);b.onclick=()=>{day=d;show()};$('steps').append(b);
+ }
+ $('mode').hidden=site!=='Isimba';$('mode').textContent=water?'Satellite photo':'Water map';
+ $('caption').textContent='Drag ↔ to compare. '+(water?'Blue shows mapped water. Grey areas are obscured or unclassified. OPERA uses the same HLS observations.':site==='Saka'?'Regional context only. The reported point does not locate a verified crossing.':'NASA HLS · 30 m source pixels · north up. '+(day==='2021-02-03'?'Cloud obscures part of the east.':'The first image may already show construction.'));
+ $('sources').innerHTML='<a href="'+info[site][4]+'">'+(site==='Saka'?'Arab Contractors statement':'UEGCL operator record')+'</a><p>'+(site==='Saka'?'Search area centred on the published regional point.':'Illustrative site window selected manually. No dam construction contract or payment series linked.')+' Same extent across dates. Each link retrieves a NASA map render. SHA-256 identifies the saved PNG.</p>'+[days[0],day].map(d=>'<p><a href="'+images[key+d].url+'">'+date(d)+' · '+(water?'OPERA':'HLS')+'</a><br>'+images[key+d].hash+'</p>').join('');
+ split();
+}
+$('mode').onclick=()=>{water=!water;show()};
+const drafts={};
+function route(){
+ if(site&&site!=='Audit')drafts[site]=[$('choice').value,$('note').value];
+ site=tabs.includes(location.hash.slice(1))?location.hash.slice(1):'Isimba';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',tabs[i]===site));
+ $('story').hidden=site==='Audit';$('audit').hidden=site!=='Audit';
+ if(site==='Audit')return;
+ [$('choice').value,$('note').value]=drafts[site]??['Awaiting review',''];
+ days=Object.keys(images).filter(k=>k.startsWith(site)).map(k=>images[k].date).sort();
+ day=days.at(-1);water=false;$('slider').value=50;
+ const [headline,when,text,action]=info[site];
+ $('tag').textContent='Uganda / '+(site==='Saka'?'Atlas records · site unresolved':'Hydropower · independent example');
+ $('headline').textContent=headline;
+ $('evidence').innerHTML='<small>'+when+' · '+(site==='Saka'?'Contractor claim':'Operator milestone')+'</small><p>'+text+'</p><small>What to check</small><p>'+action+'</p>'+(site==='Saka'?audit.cases.map(c=>'<div class="case"><b>UGX '+fmt(c.budget.amount)+'</b><br>'+date(c.period.startDate)+' to '+date(c.period.endDate)+'<br><span class="source">'+c.id+'<br>'+c.processes+' contracting processes</span></div>').join('')+'<p class="source">Project periods in UTC. Budget figures are not payments. <a href="'+audit.results.find(r=>r.id==='uganda_gpp').source+'">Uganda source JSON</a></p>':'');
+ show();
+}
+function download(name,value){
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=name+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+}
+$('save').onclick=()=>download(site+'-review',{site,reviewedAt:new Date().toISOString(),decision:$('choice').value,note:$('note').value,source:info[site][4],snapshot:audit.snapshot,records:site==='Saka'?audit.cases:[],observations:[days[0],day].map(d=>{const {url,hash}=images[(water?'Water':site)+d];return {date:d,url,hash}})});
+const sum=k=>audit.results.reduce((n,r)=>n+r[k],0);
+const bar=(s,v,n)=>'<div class="row"><span>'+s+'</span><b>'+fmt(v)+'</b></div><div class="track"><div class="bar" style="width:'+100*v/n+'%"></div></div>';
+$('audit').innerHTML='<small>5 September snapshot / 30 December source check</small><h1>'+fmt(sum('candidate'))+' records pass the shape and date screen.</h1><div class="grid"><div>'+[['Saved records','total'],['Matched by publisher, ID and title','matched'],['With a location entry','located'],['With a plausible line or polygon','shape'],['With shape, dates and no flags','candidate']].map(([s,k])=>bar(s,sum(k),sum('total'))).join('')+'<p class="caption">Same scale throughout. '+fmt(sum('total')-sum('matched'))+' unmatched records remain unknown. A location can be a region or an address.</p><h2>Coordinate order</h2><p>Of '+fmt(sum('swapped'))+' flagged records, <b>'+fmt(sum('reversed'))+'</b> fit their jurisdiction after reversing the axes. The remaining '+fmt(sum('swapped')-sum('reversed'))+' are withheld for review.</p><table><thead><tr><th>Publisher area</th><th>Reversed</th><th>Held</th></tr></thead><tbody>'+audit.results.filter(r=>r.swapped).reverse().map(r=>'<tr><td>'+({ecuador_cost_ecuador:'Ecuador',mexico_cost_jalisco:'Jalisco',indonesia_cost_ntb:'West Nusa Tenggara'})[r.id]+'</td><td>'+fmt(r.reversed)+'</td><td>'+fmt(r.swapped-r.reversed)+'</td></tr>').join('')+'</tbody></table><p class="caption">Only the derived file changes coordinate order. A point can represent an entire locality. Never treat it as a surveyed boundary.</p><p><a href="coordinate-review.json" download>Download derived points and review IDs</a></p><p>Check the actual footprint and work type before selecting imagery. A narrow road or classroom may be too small to assess.</p><button id="export">Download audit and candidate list ↓</button></div><div><h2>By publisher</h2>'+audit.results.map(r=>'<details><summary>'+r.id.split('_')[0].toUpperCase()+' · '+(r.matched?fmt(r.candidate)+' passed of '+fmt(r.matched)+' matched':'No matches')+'</summary><p>'+r.publisher+'<br>'+fmt(r.total)+' saved · '+fmt(r.total-r.matched)+' unmatched</p>'+(r.matched?'<p>'+fmt(r.located)+' records with locations · '+fmt(r.point)+' plausible points · '+fmt(r.shape)+' lines or polygons · '+fmt(r.period)+' ordered project periods · '+fmt(r.flag)+' with flagged geometry · '+fmt(r.swapped)+' possible axis reversals</p>':'')+'<p><a href="'+r.source+'">Package</a> · <a href="'+r.licence+'">Licence</a> · '+(r.samePackage?'Original bytes match':'Package changed since September')+'</p></details>').join('')+'</div></div><details><summary>Screening rules and limitations</summary><p>Matches require the same publisher, exact project ID and title. The screen uses the retrieved versions. Numeric longitude and latitude must fall inside a broad country rectangle. Reversed coordinates, malformed and unsupported geometries trigger review. Lines need two distinct points and polygons need closed rings. Project dates must be valid, ordered timestamps. A pass says nothing about accuracy, size, cloud cover or delivery. Geographic counts can overlap. The derived file uses longitude then latitude only if every point passes the Natural Earth jurisdiction boundary test in that order alone after reversal. Unresolved records have no derived points. The source and saved Atlas records remain unchanged.</p></details>';
+$('export').onclick=()=>download('Atlas-location-audit',audit);
+window.onhashchange=route;route();
+</script></html>

@@ -1,0 +1,57 @@
+{
+  "Isimba2018-02-04": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HLS_S30_Nadir_BRDF_Adjusted_Reflectance&STYLES=&CRS=EPSG:4326&BBOX=0.696,32.994,0.796,33.094&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2018-02-04",
+    "date": "2018-02-04",
+    "hash": "a0d4533e7c8e9f66f8ef10b73b45d1d2bc10f13ce014aeff53ebbc6b914c811d"
+  },
+  "Isimba2021-02-03": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HLS_S30_Nadir_BRDF_Adjusted_Reflectance&STYLES=&CRS=EPSG:4326&BBOX=0.696,32.994,0.796,33.094&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2021-02-03",
+    "date": "2021-02-03",
+    "hash": "a9b4c810661ffb2931990c1de0be818ce64e373bf3789f622ce7738c60a11c1a"
+  },
+  "Isimba2025-02-22": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HLS_S30_Nadir_BRDF_Adjusted_Reflectance&STYLES=&CRS=EPSG:4326&BBOX=0.696,32.994,0.796,33.094&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2025-02-22",
+    "date": "2025-02-22",
+    "hash": "f4c73ebb7c766a6680f4e21e452f0d9c1149ed051c93326713441a168aa7cf46"
+  },
+  "Karuma2017-01-15": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HLS_S30_Nadir_BRDF_Adjusted_Reflectance&STYLES=&CRS=EPSG:4326&BBOX=2.19,32.204,2.29,32.304&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2017-01-15",
+    "date": "2017-01-15",
+    "hash": "7c303e4d5517d47d6b4004e47df290f3d95ea8043b21f451634f99fb7febd567"
+  },
+  "Karuma2025-01-08": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HLS_S30_Nadir_BRDF_Adjusted_Reflectance&STYLES=&CRS=EPSG:4326&BBOX=2.19,32.204,2.29,32.304&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2025-01-08",
+    "date": "2025-01-08",
+    "hash": "c19162bf36c027712ef6d7929fdc2e9a08ef3abe2c1a7f508aea2a5af92e043d"
+  },
+  "Karuma2026-01-03": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HLS_S30_Nadir_BRDF_Adjusted_Reflectance&STYLES=&CRS=EPSG:4326&BBOX=2.19,32.204,2.29,32.304&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2026-01-03",
+    "date": "2026-01-03",
+    "hash": "31e88c7048cdb49eba652781d194c793477b36c3317a5f7670ab15891c068da5"
+  },
+  "Saka2021-02-03": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HLS_S30_Nadir_BRDF_Adjusted_Reflectance&STYLES=&CRS=EPSG:4326&BBOX=1.11,33.66,1.21,33.76&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2021-02-03",
+    "date": "2021-02-03",
+    "hash": "4bcf137c268cd2e5e6608af491c5ab32e56dfd0b1666daf17c8093bd292887dd"
+  },
+  "Saka2026-01-08": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=HLS_S30_Nadir_BRDF_Adjusted_Reflectance&STYLES=&CRS=EPSG:4326&BBOX=1.11,33.66,1.21,33.76&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2026-01-08",
+    "date": "2026-01-08",
+    "hash": "aa0ac17615a7b1d4fa9b5090632878ec3ed5853597fc1ba1bade5af690d42543"
+  },
+  "Water2018-02-04": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OPERA_L3_Dynamic_Surface_Water_Extent-HLS&TRANSPARENT=TRUE&STYLES=&CRS=EPSG:4326&BBOX=0.696,32.994,0.796,33.094&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2018-02-04",
+    "date": "2018-02-04",
+    "hash": "25c14293e2dc7759809bfdd0c6855ccc52c70e17687d57741ff534f0222bd543"
+  },
+  "Water2021-02-03": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OPERA_L3_Dynamic_Surface_Water_Extent-HLS&TRANSPARENT=TRUE&STYLES=&CRS=EPSG:4326&BBOX=0.696,32.994,0.796,33.094&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2021-02-03",
+    "date": "2021-02-03",
+    "hash": "9b33b375795435633e75342a96613b21821eedc2d0130df976992601029f4e76"
+  },
+  "Water2025-02-22": {
+    "url": "https://gibs.earthdata.nasa.gov/wms/epsg4326/best/wms.cgi?SERVICE=WMS&VERSION=1.3.0&REQUEST=GetMap&LAYERS=OPERA_L3_Dynamic_Surface_Water_Extent-HLS&TRANSPARENT=TRUE&STYLES=&CRS=EPSG:4326&BBOX=0.696,32.994,0.796,33.094&WIDTH=480&HEIGHT=480&FORMAT=image/png&TIME=2025-02-22",
+    "date": "2025-02-22",
+    "hash": "5c1e43c5e6b75e3197c9b4206305744573943dfc63a6cdf22aafff880716572b"
+  }
+}
