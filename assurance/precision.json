@@ -1,0 +1,156 @@
+{
+  "snapshot": "atlas-56e8378e871df657e298",
+  "date": "2026-12-30",
+  "publishers": {
+    "costa_rica_cfia": {
+      "version": 1,
+      "matched": 18,
+      "counts": {
+        "shape": 0,
+        "point": 16,
+        "shared": 0,
+        "regional": 0,
+        "text": 0,
+        "review": 2,
+        "absent": 0
+      },
+      "distinctPoints": 16,
+      "sourceHash": "f9fd2fc1216032fe5527ad2876448887deab9aebc829a5f0f581b8e32723c45d"
+    },
+    "ghana_cost_sekondi_takoradi": {
+      "version": 1,
+      "matched": 0,
+      "counts": {
+        "shape": 0,
+        "point": 0,
+        "shared": 0,
+        "regional": 0,
+        "text": 0,
+        "review": 0,
+        "absent": 0
+      },
+      "distinctPoints": 0,
+      "sourceHash": "880124a2a9a9d11963353bd1289a9591ba21cfb187c53bc8f105beb0a1a92e36"
+    },
+    "mozambique_ane": {
+      "version": 1,
+      "matched": 89,
+      "counts": {
+        "shape": 0,
+        "point": 0,
+        "shared": 0,
+        "regional": 0,
+        "text": 86,
+        "review": 0,
+        "absent": 3
+      },
+      "distinctPoints": 0,
+      "sourceHash": "74d0df90bada6f7d0b9b77739e17e3c4bdb7e4c490587c4a27433806962b2668"
+    },
+    "zambia_ncc": {
+      "version": 1,
+      "matched": 107,
+      "counts": {
+        "shape": 0,
+        "point": 14,
+        "shared": 11,
+        "regional": 0,
+        "text": 82,
+        "review": 0,
+        "absent": 0
+      },
+      "distinctPoints": 17,
+      "sourceHash": "7e25a54ba49e4a8d95ee65e4c3dfe06c1da0811057f1d63cd7a8c69676341bb4"
+    },
+    "nigeria_kaduna": {
+      "version": 1,
+      "matched": 200,
+      "counts": {
+        "shape": 0,
+        "point": 40,
+        "shared": 88,
+        "regional": 0,
+        "text": 0,
+        "review": 72,
+        "absent": 0
+      },
+      "distinctPoints": 41,
+      "sourceHash": "2278879b7408c8718b3459af8daefc099831d67a6943b8287be6ba57b529209b"
+    },
+    "uganda_gpp": {
+      "version": 1,
+      "matched": 393,
+      "counts": {
+        "shape": 0,
+        "point": 1,
+        "shared": 0,
+        "regional": 52,
+        "text": 0,
+        "review": 1,
+        "absent": 339
+      },
+      "distinctPoints": 122,
+      "sourceHash": "4dd791f78e6d96dc5ce200d1b5a579564c034b501ff0674f5ea664d0f9db9c36"
+    },
+    "malawi_cost_malawi": {
+      "version": 1,
+      "matched": 694,
+      "counts": {
+        "shape": 27,
+        "point": 61,
+        "shared": 0,
+        "regional": 0,
+        "text": 318,
+        "review": 0,
+        "absent": 288
+      },
+      "distinctPoints": 65,
+      "sourceHash": "a9fdd35f4ba406033d8a01a9dc7a049364c6837ecfcfdc464b0309a5e921b560"
+    },
+    "mexico_cost_jalisco": {
+      "version": 1,
+      "matched": 799,
+      "counts": {
+        "shape": 0,
+        "point": 754,
+        "shared": 40,
+        "regional": 0,
+        "text": 4,
+        "review": 1,
+        "absent": 0
+      },
+      "distinctPoints": 769,
+      "sourceHash": "97ab519c9ca9157c51a858747534a6b9452993174d373f54ca0f2b50b20ba40e"
+    },
+    "indonesia_cost_ntb": {
+      "version": 1,
+      "matched": 2524,
+      "counts": {
+        "shape": 0,
+        "point": 2226,
+        "shared": 143,
+        "regional": 0,
+        "text": 0,
+        "review": 81,
+        "absent": 74
+      },
+      "distinctPoints": 4565,
+      "sourceHash": "a556637ba4b71b6c37288def59a782022eaf3af0ac179c3ecce1d32c12aa522e"
+    },
+    "ecuador_cost_ecuador": {
+      "version": 1,
+      "matched": 34520,
+      "counts": {
+        "shape": 0,
+        "point": 0,
+        "shared": 32741,
+        "regional": 0,
+        "text": 0,
+        "review": 1779,
+        "absent": 0
+      },
+      "distinctPoints": 203,
+      "sourceHash": "12ef65606a763c4dd34e6a79fb299238456f41c1981f13c68e899ff93cce68ba"
+    }
+  }
+}
